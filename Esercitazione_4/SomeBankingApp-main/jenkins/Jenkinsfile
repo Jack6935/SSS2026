@@ -2,15 +2,15 @@ pipeline {
     agent any
 
     stages {
-        stage('Clone Repository') {
+        stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/Jack6935/SSS2026.git'
+                checkout scm
             }
         }
 
         stage('Build Backend Image') {
             steps {
-                dir('backend') {
+                dir('Esercitazione_4/SomeBankingApp-main/backend') {
                     sh 'docker build -t somebanking-backend:latest .'
                 }
             }
@@ -18,7 +18,7 @@ pipeline {
 
         stage('Build Frontend Image') {
             steps {
-                dir('frontend') {
+                dir('Esercitazione_4/SomeBankingApp-main/frontend') {
                     sh 'docker build -t somebanking-frontend:latest .'
                 }
             }
